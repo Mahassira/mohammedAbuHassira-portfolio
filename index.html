@@ -216,15 +216,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 #lb img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.25);border:1px solid #ddd;background:#fff}
 #lb b{position:absolute;top:10px;right:14px;font:600 28px/1 system-ui;color:var(--ink)}
 .photo img{cursor:zoom-in}
-#hint{position:absolute;left:50%;bottom:68px;transform:translateX(-50%);font-size:12.5px;color:var(--soft);white-space:nowrap;transition:opacity .5s;pointer-events:none}
-.atcover #hint,#hint.off{opacity:0}
-@media (max-height:620px){#hint{display:none}}
+
+@media (max-height:620px){}
 </style>
 </head>
 <body>
 <div id="app" class="atcover">
     <div id="stage"><div class="slot"><div class="mir"><div class="book"></div></div></div></div>
-  <div id="hint"></div>
   <div id="lb" role="dialog" aria-label="Image"><img alt=""><b aria-hidden="true">×</b></div>
   <div id="nav"><button id="home" class="t" type="button"></button><button id="left" type="button" aria-label="Turn towards the left">‹</button><span id="pos"></span><button id="right" type="button" aria-label="Turn towards the right">›</button><button id="lg" type="button"></button><button id="pdf" type="button" title="Save as PDF">PDF</button></div>
 </div>
@@ -591,7 +589,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 (function(){
 'use strict';
 var app=document.getElementById('app'),stage=document.getElementById('stage'),pool=document.getElementById('pool'),
-    mir=document.querySelector('.mir'),book=document.querySelector('.book'),hint=document.getElementById('hint'),
+    mir=document.querySelector('.mir'),book=document.querySelector('.book'),
     nav={home:document.getElementById('home'),left:document.getElementById('left'),right:document.getElementById('right'),pos:document.getElementById('pos'),lg:document.getElementById('lg')};
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var W=1,H=1,mode='',pw=300,lang='en',chosen=false,P=0,target=0,flips=1,leaves=[],bl=null,kl=null,dragging=false;
@@ -599,9 +597,9 @@ var W=1,H=1,mode='',pw=300,lang='en',chosen=false,P=0,target=0,flips=1,leaves=[]
 var cover=pool.querySelector('.cover');
 var SET={en:[].slice.call(pool.querySelectorAll('#set-en .pg')),ar:[].slice.call(pool.querySelectorAll('#set-ar .pg'))};
 var TXT={
-  en:{home:'Cover',lg:'العربية',hint:'⇆ Swipe sideways to turn the pages',pos:function(f,a,b,t){return f===0?'Cover':a===b?'Page '+a+' of '+t:'Pages '+a+'–'+b+' of '+t},copy:'Copied',
+  en:{home:'Cover',lg:'العربية',pos:function(f,a,b,t){return f===0?'Cover':a===b?'Page '+a+' of '+t:'Pages '+a+'–'+b+' of '+t},copy:'Copied',
       tabs:[['About',3],['Systems',5],['Projects',7],['Ads',10],['Certs',13],['Journey',18],['Contact',20]]},
-  ar:{home:'الغلاف',lg:'English',hint:'⇆ اسحب جانبا لتقلب الصفحات',pos:function(f,a,b,t){return f===0?'الغلاف':a===b?'صفحة '+a+' من '+t:'الصفحتان '+a+'–'+b+' من '+t},copy:'تم النسخ',
+  ar:{home:'الغلاف',lg:'English',pos:function(f,a,b,t){return f===0?'الغلاف':a===b?'صفحة '+a+' من '+t:'الصفحتان '+a+'–'+b+' من '+t},copy:'تم النسخ',
       tabs:[['عني',3],['الأنظمة',5],['المشاريع',7],['الإعلانات',10],['الشهادات',13],['المسيرة',18],['تواصل',20]]}
 };
 function el(c){var d=document.createElement('div');d.className=c;return d}
@@ -717,7 +715,7 @@ var rz=0;function onResize(){if(!rz)rz=requestAnimationFrame(function(){rz=0;lay
 function updateNav(){
   var T=TXT[lang],f=Math.round(target),tot=SET[lang].length,a,b;
   if(mode==='spread'){a=f*2-1;b=Math.min(tot,f*2)}else a=b=f;
-  nav.pos.textContent=T.pos(f,a,b,tot);nav.home.textContent=T.home;nav.lg.textContent=T.lg;hint.textContent=T.hint;
+  nav.pos.textContent=T.pos(f,a,b,tot);nav.home.textContent=T.home;nav.lg.textContent=T.lg;
   var canNext=f<flips,canPrev=f>0,rtl=lang==='ar';
   nav.left.disabled=rtl?!canNext:!canPrev;nav.right.disabled=rtl?!canPrev:!canNext;
 }
@@ -766,7 +764,7 @@ function setLang(l){
   stage.classList.add('fade');
   setTimeout(function(){
     lang=l;document.documentElement.lang=l;build(mode);P=target=flipsFor(keep);render();
-    stage.classList.remove('fade');hint.classList.remove('off');place();updateNav();busy=false;if(wantLang&&wantLang!==lang){var w=wantLang;wantLang=null;setLang(w)}else wantLang=null;
+    stage.classList.remove('fade');place();updateNav();busy=false;if(wantLang&&wantLang!==lang){var w=wantLang;wantLang=null;setLang(w)}else wantLang=null;
     if(keep===0)setTimeout(function(){go(1)},reduce?0:420);
   },reduce?0:250);
 }
@@ -782,7 +780,7 @@ nav.lg.addEventListener('click',function(){setLang(lang==='en'?'ar':'en')});
 function turn(d){                    /* -1 = towards the left, +1 = towards the right */
   if(!chosen)return;
   var step=lang==='ar'?-d:d;
-  go(Math.round(target)+step);hint.classList.add('off');
+  go(Math.round(target)+step);
 }
 nav.home.addEventListener('click',function(){go(0)});
 nav.left.addEventListener('click',function(){turn(-1)});
@@ -841,7 +839,7 @@ function endDrag(e){
   var d=drag;drag=null;
   if(d.moved){
     var dP=P-d.f0,fast=Date.now()-d.t<280;dragging=false;suppress=true;setTimeout(function(){suppress=false},60);
-    if(dr){cancelAnimationFrame(dr);dr=0}var thr=fast?.06:.22;go(dP>thr?d.f0+1:dP<-thr?d.f0-1:d.f0);kick();hint.classList.add('off');return;
+    if(dr){cancelAnimationFrame(dr);dr=0}var thr=fast?.06:.22;go(dP>thr?d.f0+1:dP<-thr?d.f0-1:d.f0);kick();return;
   }
   if(e.pointerType!=='mouse'){var hit=tapTarget(e.clientX,e.clientY);if(hit){tapClick(hit);return}}
   if(chosen&&!d.interactive&&e.target.closest('.leaf')){
