@@ -98,6 +98,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .c-ar{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:1.55em;line-height:1.25;margin-top:.4em}
 .c-role{font-family:var(--body);font-size:.72em;line-height:1.5;margin-top:.9em;color:var(--ink)}
 .c-role+.c-role{margin-top:.2em;font-family:"Playpen Sans Arabic","Kalam",sans-serif;font-size:.7em}
+.c-art{position:absolute!important;right:.7em;top:6.5em;width:29%;height:auto;opacity:.32;pointer-events:none}
+.cover.sr .c-art{right:auto;left:.7em;transform:scaleX(-1)}
 .c-pick{margin-top:auto;padding-top:1.2em;display:flex;flex-direction:column;gap:.6em}
 .c-lab{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--hand);font-size:1.1em;font-weight:700;color:var(--red);padding-bottom:.1em;border-bottom:.1em solid var(--ink)}
 .c-lab span{font-family:"Aref Ruqaa",serif}
@@ -230,12 +232,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <div id="pool" hidden>
   <div class="cover">
+    <svg class="c-art" viewBox="0 0 150 130" aria-hidden="true" fill="none" stroke="#2c2c30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 52l40-4 5 56-42 5z"/><path d="M20 66l22-2M21 77l24-2M22 88l15-1"/>
+      <path d="M62 78c10-8 18-10 28-8" stroke-dasharray="2 6"/><path d="M85 64l7 5-8 5"/>
+      <rect x="82" y="14" width="62" height="48" rx="4" transform="rotate(-2 113 38)"/><path d="M82 26l62-1.5" transform="rotate(-2 113 38)"/>
+      <path d="M94 54v-12M104 54v-20M114 54v-14M124 54v-24M134 54v-17" stroke-width="2.6"/>
+      <circle cx="104" cy="100" r="6"/><circle cx="136" cy="88" r="5"/><circle cx="128" cy="119" r="4.5"/><path d="M109 98l22-8M107 105l18 12M135 93l-5 21"/>
+      <path d="M101 100l2 3 4-5" stroke="#8f0404" stroke-width="2.2"/>
+    </svg>
     <div class="c-top"><span>Portfolio</span><span lang="ar" dir="rtl">ملف أعمال</span><b>2026</b></div>
     <i class="c-rule" aria-hidden="true"></i>
     <h1>Mohammed H.<br>Abu Hassira</h1>
     <p class="c-ar" lang="ar" dir="rtl">محمد حمدي أبو حصيرة</p>
-    <p class="c-role">Digital Transformation Specialist<br>Power Platform Developer</p>
-    <p class="c-role" lang="ar" dir="rtl">أخصائي تحول رقمي · مطور Power Platform</p>
+    <p class="c-role">Digital Transformation Specialist<br>Digital Marketing Specialist<br>Power Platform Developer</p>
+    <p class="c-role" lang="ar" dir="rtl">أخصائي تحول رقمي · أخصائي تسويق رقمي<br>مطور Power Platform</p>
     <div class="c-pick">
       <p class="c-lab">Choose a language <span lang="ar" dir="rtl">اختر اللغة</span></p>
       <button type="button" class="lang en" data-l="en"><span>English</span><i aria-hidden="true">→</i></button>
@@ -248,7 +258,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <h2>This agenda belongs to</h2>
     <dl class="fields">
       <div><dt>Name</dt><dd>Mohammed H. Abu Hassira</dd></div>
-      <div><dt>Role</dt><dd>Digital transformation, Power Platform</dd></div>
+      <div><dt>Role</dt><dd>Digital transformation, digital marketing, Power Platform</dd></div>
       <div><dt>Based in</dt><dd>New Cairo, Egypt</dd></div>
       <div><dt>Email</dt><dd><a href="mailto:mahassira@outlook.com">mahassira@outlook.com</a></dd></div>
       <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/mohammedabuhassira" target="_blank" rel="noopener">in/mohammedabuhassira</a></dd></div>
@@ -414,7 +424,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p>Open to Power Platform, digital transformation and IT roles, and to freelance web projects.</p>
     <p class="big"><a href="mailto:mahassira@outlook.com">mahassira@outlook.com</a></p>
     <div class="btns"><button type="button" class="copy">Copy email</button><a class="o" href="https://linkedin.com/in/mohammedabuhassira" target="_blank" rel="noopener">LinkedIn</a><a class="o" href="https://github.com/Mahassira" target="_blank" rel="noopener">GitHub</a></div>
-    <p class="sm">linkedin.com/in/mohammedabuhassira<br>github.com/Mahassira<br>New Cairo, Egypt</p>
+    <p class="sm"><a href="https://linkedin.com/in/mohammedabuhassira" target="_blank" rel="noopener">linkedin.com/in/mohammedabuhassira</a><br><a href="https://github.com/Mahassira" target="_blank" rel="noopener">github.com/Mahassira</a><br>New Cairo, Egypt</p>
     <p class="hw red" style="margin-top:auto;transform:rotate(-2deg)">Write to me. I answer.</p>
   </section>
 
@@ -424,7 +434,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <h2>هذه الأجندة تخص</h2>
     <dl class="fields">
       <div><dt>الاسم</dt><dd>محمد حمدي أبو حصيرة</dd></div>
-      <div><dt>العمل</dt><dd>تحول رقمي و Power Platform</dd></div>
+      <div><dt>العمل</dt><dd>تحول رقمي وتسويق رقمي و Power Platform</dd></div>
       <div><dt>المدينة</dt><dd>القاهرة الجديدة، مصر</dd></div>
       <div><dt>البريد</dt><dd><a dir="ltr" href="mailto:mahassira@outlook.com">mahassira@outlook.com</a></dd></div>
       <div><dt>لينكدإن</dt><dd><a dir="ltr" href="https://linkedin.com/in/mohammedabuhassira" target="_blank" rel="noopener">in/mohammedabuhassira</a></dd></div>
@@ -589,7 +599,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p>متاح لأدوار Power Platform والتحول الرقمي وتقنية المعلومات، ولمشاريع الويب الحرة.</p>
     <p class="big" dir="ltr" style="text-align:right"><a href="mailto:mahassira@outlook.com">mahassira@outlook.com</a></p>
     <div class="btns"><button type="button" class="copy" data-ok="تم النسخ">انسخ البريد</button><a class="o" href="https://linkedin.com/in/mohammedabuhassira" target="_blank" rel="noopener">LinkedIn</a><a class="o" href="https://github.com/Mahassira" target="_blank" rel="noopener">GitHub</a></div>
-    <p class="sm" dir="ltr" style="text-align:right">linkedin.com/in/mohammedabuhassira<br>github.com/Mahassira</p>
+    <p class="sm" dir="ltr" style="text-align:right"><a href="https://linkedin.com/in/mohammedabuhassira" target="_blank" rel="noopener">linkedin.com/in/mohammedabuhassira</a><br><a href="https://github.com/Mahassira" target="_blank" rel="noopener">github.com/Mahassira</a></p>
     <p class="sm">القاهرة الجديدة، مصر</p>
     <p class="hw red" style="margin-top:auto;transform:rotate(2deg)">اكتب لي. أنا أرد.</p>
   </section>
